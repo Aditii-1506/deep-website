@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rohan 🎂</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to top, #fbc2eb, #a6c1ee);
+    font-family: 'Cursive', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  #startBtn {
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    text-shadow: 0 0 10px #fff;
+    transition: transform 0.2s;
+  }
+
+  #startBtn:hover {
+    transform: scale(1.1);
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  #cake, #flowers, #finalMsg {
+    display: none;
+    margin-top: 20px;
+  }
+
+  #cake {
+    width: 250px;
+    transition: transform 1s;
+    cursor: url('https://i.imgur.com/7bQ6fDc.png'), auto; /* cake slice cursor */
+  }
+
+  .flower, .petal {
+    position: absolute;
+    font-size: 2rem;
+    animation: pop 1s forwards;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  .pixie {
+    position: absolute;
+    font-size: 2rem;
+    color: #fff;
+    animation: fly linear infinite;
+  }
+
+  @keyframes fly {
+    0% { transform: translate(0,0) rotate(0deg); }
+    50% { transform: translate(50px, -30px) rotate(180deg); }
+    100% { transform: translate(0,0) rotate(360deg); }
+  }
+
+  #finalMsg {
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 0 0 15px #ffb6c1;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+</style>
+</head>
+<body>
+
+<h1 id="startBtn">🎉 Click to Celebrate Rohan's Birthday! 🎉</h1>
+
+<img id="cake" src="https://i.imgur.com/xxJQXKQ.png" alt="Birthday Cake"/>
+
+<div id="flowers"></div>
+<div id="pixies"></div>
+
+<h2 id="finalMsg">Happy Birthday, Rohan! ❤️ Sending you all my love!</h2>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sweet.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let step = 0;
+const startBtn = document.getElementById('startBtn');
+const cake = document.getElementById('cake');
+const flowers = document.getElementById('flowers');
+const pixiesContainer = document.getElementById('pixies');
+const finalMsg = document.getElementById('finalMsg');
+const music = document.getElementById('music');
+
+// Add flying pixies
+function createPixies() {
+  for(let i=0;i<8;i++){
+    const p = document.createElement('div');
+    p.className = 'pixie';
+    p.innerHTML = '🧚';
+    p.style.left = Math.random()*90 + 'vw';
+    p.style.top = Math.random()*80 + 'vh';
+    p.style.animationDuration = 3 + Math.random()*2 + 's';
+    pixiesContainer.appendChild(p);
+  }
+}
+
+// Falling petals
+function createPetals() {
+  for(let i=0;i<20;i++){
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.innerHTML = '🌸';
+    petal.style.left = Math.random()*100 + 'vw';
+    petal.style.top = '-10vh';
+    document.body.appendChild(petal);
+    fallPetal(petal);
+  }
+}
+
+function fallPetal(el){
+  let top = -10;
+  const speed = 0.5 + Math.random();
+  const leftShift = (Math.random()*2 - 1) * 0.5;
+  const interval = setInterval(()=>{
+    top += speed;
+    el.style.top = top + 'vh';
+    el.style.left = (parseFloat(el.style.left) + leftShift) + 'vw';
+    if(top > 110){ el.remove(); clearInterval(interval);}
+  }, 20);
+}
+
+// Click events
+startBtn.addEventListener('click', () => {
+  if(step === 0){
+    startBtn.style.display = 'none';
+    cake.style.display = 'block';
+    createPixies();
+    music.play();
+    step++;
+  } else if(step === 1){
+    // Cake cutting animation
+    cake.style.transform = 'scale(1.2) rotate(-5deg)';
+    setTimeout(()=>cake.style.transform='scale(1) rotate(0deg)', 1000);
+    // Flowers pop
+    for(let i=0; i<15; i++){
+      const f = document.createElement('div');
+      f.className = 'flower';
+      f.style.left = Math.random()*90 + 'vw';
+      f.style.top = Math.random()*50 + 'vh';
+      f.innerHTML = '🌸';
+      flowers.appendChild(f);
+    }
+    flowers.style.display = 'block';
+
+    // Falling petals
+    createPetals();
+
+    // Final message appears
+    setTimeout(()=>finalMsg.style.display='block', 1500);
+    step++;
+  }
+});
+
+// Optional: slice cake on cursor click
+cake.addEventListener('click', ()=>{
+  cake.style.transform = 'scale(1.2) rotate(-10deg)';
+  setTimeout(()=>cake.style.transform='scale(1) rotate(0deg)', 500);
+});
+</script>
+
+</body>
+</html>
